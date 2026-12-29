@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/vazirmatn.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/space_grotesk.ttf") format("truetype");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --led-cyan: #38bdf8;
+  --led-cyan-bright: #67e8f9;
+  --led-cyan-deep: #0284c7;
+  --led-amber: #ffb020;
+  --led-amber-bright: #ffd166;
+  --led-amber-deep: #d97706;
+  --status-online: #22c55e;
+  --status-offline: #ef4444;
+
+  /* Default dark cockpit tokens */
+  --bg: #06090f;
+  --bg-bottom: #0b111c;
+  --surface: #101623;
+  --surface-elevated: #172033;
+  --surface-highest: #1e2940;
+  --outline: #26334a;
+  --outline-subtle: #1b2538;
+  --text: #ffffff;
+  --muted: #c5d0e0;
+  --card-glass-top: #151e30;
+  --card-glass-bottom: #0e1420;
+  --rim-highlight: rgba(255, 255, 255, 0.15);
+  --dock-surface: rgba(12, 18, 30, 0.95);
+  --stage-bg: #070b12;
+  --stage-border: #233047;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f1f5f9;
+  --bg-bottom: #e6ecf5;
+  --surface: #ffffff;
+  --surface-elevated: #e8eef6;
+  --surface-highest: #dce4f0;
+  --outline: #cbd5e1;
+  --outline-subtle: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --card-glass-top: #ffffff;
+  --card-glass-bottom: #f6f9fd;
+  --rim-highlight: rgba(255, 255, 255, 0.53);
+  --dock-surface: rgba(255, 255, 255, 0.96);
+  --stage-bg: #070b12;
+  --stage-border: #233047;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-bottom) 100%);
+  color: var(--text);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-latin {
+  font-family: "Space Grotesk", "Vazirmatn", system-ui, sans-serif;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.cockpit-bg {
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-bottom) 100%);
+}
+
+.cockpit-card {
+  background: linear-gradient(180deg, var(--card-glass-top) 0%, var(--card-glass-bottom) 100%);
+  border: 1px solid var(--outline);
+  box-shadow: inset 0 1px 0 var(--rim-highlight);
+}
+
+.cockpit-dock {
+  background: var(--dock-surface);
+  border: 1px solid var(--outline);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.42);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Range sliders matching Cockpit LED styling */
+input[type="range"].mahz-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 99px;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].mahz-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--slider-accent, var(--led-amber));
+  border: 2px solid #0b111c;
+  box-shadow: 0 0 10px rgba(255, 176, 32, 0.35);
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+input[type="range"].mahz-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+input[type="range"].mahz-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--slider-accent, var(--led-amber));
+  border: 2px solid #0b111c;
+  box-shadow: 0 0 10px rgba(255, 176, 32, 0.35);
+  cursor: pointer;
+}
+
+@keyframes mahzPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes mahzOrbPulse {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes mahzFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-mahz-pulse {
+  animation: mahzPulse 1.3s ease-in-out infinite;
+}
+.animate-mahz-orb {
+  animation: mahzOrbPulse 3s ease-in-out infinite;
+}
+.animate-mahz-enter {
+  animation: mahzFadeInUp 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
